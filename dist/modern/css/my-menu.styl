@@ -5,7 +5,7 @@
   --font-family: Roboto, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
 }
 
-*:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *)) {
+*:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *)) {
   font-family: var(--font-family) !important;
 }
 body {
@@ -20,7 +20,7 @@ body {
 }
 
 /* Si una grilla es más ancha que la ventana, las barras acompañan el scroll horizontal */
-#total-layout {
+#total-layout:not(.sin-skin) {
   min-width: max-content;
 }
 #main-top-bar, #main-top-bar1, .sub-menu-bar {
@@ -213,12 +213,12 @@ body {
   display: block;
 }
 
-button:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *))
+button:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *))
   @extend .menu-item
 
 /* BOTONES */
 
-[color]:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *)) {
+[color]:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *)) {
   border-radius: 4px;
   padding: 6px 16px;
   letter-spacing: 0.04em;
@@ -357,19 +357,19 @@ button:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *))
   #main_layout .menu-item, .table-param-screen a {
     text-box: trim-both cap alphabetic;
   }
-  button:not(.table-button, :where([class*="Mui"], [class*="Mui"] *, .formulario *)) {
+  button:not(.table-button, :where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *)) {
     text-box: trim-both cap alphabetic;
   }
-  [color]:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *)) {
+  [color]:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *)) {
     text-box: trim-both cap alphabetic;
   }
   #main_layout .menu-item:not(.my-grid *), .table-param-screen a {
     padding-block: 0.8em;
   }
-  button:not(.table-button, #button-filter, .my-grid button, :where([class*="Mui"], [class*="Mui"] *, .formulario *)) {
+  button:not(.table-button, #button-filter, .my-grid button, :where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *)) {
     padding-block: 0.8em;
   }
-  [color]:not(.my-grid *, :where([class*="Mui"], [class*="Mui"] *, .formulario *)) {
+  [color]:not(.my-grid *, :where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *)) {
     padding-block: 0.8em;
   }
 }
@@ -404,7 +404,7 @@ button:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *))
 }
 
 // Estilo para todos los inputs del sistema
-input:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *))
+input:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *))
   border 1px solid #ddd
   padding 3px 5px
   position relative
@@ -414,6 +414,6 @@ input:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *))
   transition border-color 0.2s ease, box-shadow 0.2s ease
   outline none // Quitamos el outline azul por defecto del navegador
 
-input:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *)):focus
+input:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *)):focus
   border-color var(--primary)
   box-shadow 0 0 0 1px var(--primary)
