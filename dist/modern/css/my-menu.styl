@@ -29,6 +29,9 @@ body {
   width: 100vw;
   box-sizing: border-box;
 }
+#main-top-bar1 { z-index: 9; }
+#main-top-bar2 { z-index: 8; }
+#main-top-bar3 { z-index: 7; }
 /* --- BARRA SUPERIOR (estilo Material: app bar con elevación y tabs) --- */
 #main-top-bar {
   top: 0;
@@ -49,7 +52,8 @@ body {
 #main-top-bar1, .sub-menu-bar {
   background: var(--primary-dark);
   border: none;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+  /* la sombra de cada nivel cae sobre el siguiente (por eso los niveles de abajo tienen menos z-index): así se distinguen aunque tengan el mismo color */
+  box-shadow: 0 3px 4px -1px rgba(0,0,0,0.4);
   display: flex;
   align-items: center;
   padding: 0 16px !important;
@@ -334,6 +338,15 @@ button:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *))
 [color=danger][outline=true]:hover {
   background-color: #dc3545;
   color: #fff;
+}
+
+/* botones deshabilitados: gris y con el texto legible, sea cual sea su color (la regla de danger fuerza el texto blanco con !important) */
+[color]:disabled:not(:where([class*="Mui"], [class*="Mui"] *, .formulario *, .sin-skin *)) {
+  background-color: #e0e0e0 !important;
+  color: rgba(0,0,0,0.55) !important;
+  border-color: rgba(0,0,0,0.3) !important;
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 /*[disabled] {
